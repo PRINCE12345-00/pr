@@ -1,25 +1,30 @@
-import logo from './logo.svg';
 import './App.css';
+import React, { useState } from 'react';
+import Navbar from "./component/Navbar";
+import TextForm from "./component/textform";
+import Alert from "./component/alert";
 
 function App() {
+  const [alert, setAlert] = useState({ msg: '', type: '' });
+
+  const showAlert = (message, type) => {
+    setAlert({ msg: message, type: type });
+    setTimeout(() => setAlert({ msg: '', type: '' }), 2000);
+  };
+
+  const changeBackground = (color) => {
+    document.body.style.backgroundColor = color;
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar title="textutils" about="about" changeBackground={changeBackground} />
+      {alert.msg && <Alert message={alert.msg} type={alert.type} />}
+      <div className="container my-3">
+        <TextForm heading="Enter the text to analyze below" showAlert={showAlert} />
+      </div>
+    </>
   );
 }
 
-export default App;
+export default App; 
